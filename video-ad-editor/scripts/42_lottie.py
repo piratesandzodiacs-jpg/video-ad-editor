@@ -23,7 +23,8 @@ def fetch(url, dst):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.exists(): return
     part = dst.with_name(dst.name + ".part")
-    subprocess.run(["curl", "-fsSL", "--retry", "5", "-C", "-", "-o", str(part), url], check=True)
+    subprocess.run(["curl", "-fsSL", "--retry", "8", "--retry-all-errors", "--retry-delay", "2", "-C", "-", "-o", str(part), url], check=True)
+    part.touch()          # ملف فاضي من المصدر (بعض __init__.py): curl ممكن ما ينشئه
     part.rename(dst)
 
 
