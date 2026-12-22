@@ -2,7 +2,7 @@
 """وصف إنجليزي قصير ← أنيميشن Lottie متجهي، بموديل OmniLottie على جهازك (بلا كرت شاشة وبلا رصيد).
 
   python3 42_lottie.py setup                                    # مرة وحدة: ينزّل ويضغط (~11GB مؤقت، 3.4GB دايم)
-  python3 42_lottie.py gen "a golden star, spinning ..." out.json [--seed 1] [--tokens 3000] [--greedy]
+  python3 42_lottie.py gen "a golden star, spinning ..." out.json [--seed 1] [--tokens 1200] [--greedy]
   python3 42_lottie.py check out.json                           # هل فيه حركة فعلاً؟
 
 المجلد: ~/.cache/majed-video/omnilottie (غيّره بـ OMNILOTTIE_HOME). كود فك التوكنز من مستودع OmniLottie (Apache-2.0)."""
@@ -65,6 +65,14 @@ def decoder():
                  or (isinstance(n, ast.ImportFrom) and (n.module or "").startswith("lottie."))]
     ns = {}
     exec(compile(tree, "omnilottie_app", "exec"), ns)
+    # الأصل يكبّر اللوحة 10% دايم فتنزاح الرسمة عن النص — نرجّع المقاس إلا لو فيه شي طالع برّا فعلاً
+    fix = ns["fix_lottie_json"]
+    def centered(d):
+        w, h = d["w"], d["h"]; d = fix(d)
+        same = lambda v: max(512, int((v * 1.1 + 15) // 16 * 16))
+        if (d["w"], d["h"]) == (same(w), same(h)): d["w"], d["h"] = int(w), int(h)
+        return d
+    ns["fix_lottie_json"] = centered
     # النصوص وأسماء التركيبات داخل اللوتي تنفك بمرمّز Qwen — نعطيه نفس الملف بدل مكتبة transformers كاملة
     from tokenizers import Tokenizer
     from lottie.objects.lottie_tokenize import LottieTensor
@@ -126,7 +134,7 @@ def main():
     s = p.add_subparsers(dest="cmd", required=True)
     s.add_parser("setup")
     g = s.add_parser("gen"); g.add_argument("prompt"); g.add_argument("out")
-    g.add_argument("--seed", type=int, default=1); g.add_argument("--tokens", type=int, default=3000)
+    g.add_argument("--seed", type=int, default=1); g.add_argument("--tokens", type=int, default=1200)
     g.add_argument("--temp", type=float, default=.9); g.add_argument("--top-p", type=float, default=.25)
     g.add_argument("--threads", type=int); g.add_argument("--greedy", action="store_true")
     c = s.add_parser("check"); c.add_argument("file")
