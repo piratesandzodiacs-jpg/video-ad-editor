@@ -46,6 +46,7 @@
 | `22b_hook_center.py` | مركز زوم الهوك = وجهه → `theme.hookCenter` | الخفيف (ماك) |
 | `30_demo.js` | ديمو سينمائي: تسجيل شاشة/لقطات موقع داخل إطار جوال/متصفح + زوم على نقطة + ميلان 3D + علامة ضغط + عنوان | مشترك |
 | `31_device3d.js` + `motion/device3d.html` | آيفون/ماك بوك ثلاثي الأبعاد حقيقي (three.js، معدن وزجاج وظل) بنفس `demo.json` | مشترك |
+| `42_lottie.py` + `42_lottie_convert.py` + `motion/lottie.js` | وصف ← أيقونة متجهية تتحرك بموديل OmniLottie على الجهاز (`setup` · `gen` · `check`)، ومشغّل Lottie داخل مشاهد الموشن (`references/ai-models.md`) | الموشن |
 | `32_midframes.py` | فحص قبل التصدير: لقطة من نص كل مشهد → أوراق `mid_N.jpg` | الخفيف |
 | `25_scopes.py` | فحص الإضاءة والألوان → `scopes.json` + تصحيح مقاس (`grade:"auto"` بموافقته) | مشترك |
 | `26_find_shots.py` | البحث بالمعنى داخل المقاطع (SigLIP2) — `references/find-shots.md` | مشترك |

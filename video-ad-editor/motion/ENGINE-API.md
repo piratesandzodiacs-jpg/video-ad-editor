@@ -112,6 +112,16 @@ For a custom transition, set `type: (X, A, B, k, opts) => {…}`. A and B are th
 | strokes | `drawPath(X, svgPathD \| [[x,y],…], k, {width,color,cap,smooth,glow,glowColor,tip:{r,color,glow},from})` draws a hand-drawn stroke and returns the pen tip `[x,y]`. `pathInfo(src)` returns `{len,at(l),path}`. |
 | motion-kit | `MK` is `scripts/motion-kit.js` (odometer, statCard, lineChart, compareBars, kinetic, techFrame, timeline, commentBox, stamp, statGrid, iconArray, burst, shake). The globals `X, BG, INK, ACC, CLAY, MUT, FONT` are shimmed from the project palette before every draw, so you can call `ctx.MK.odometer(t, {...})` directly. |
 
+### Lottie files (`motion/lottie.js`)
+Any Lottie JSON can be drawn inside a scene, on film time. It works with files from `scripts/42_lottie.py`, LottieFiles or After Effects. Playback is deterministic and interpolates between keyframes, so an 8 fps file still moves at 60 fps. The scene file must be a module:
+```js
+import { lottie } from '/motion/lottie.js';
+MOTION.scene({ id: 's1',
+  async setup(ctx) { this.gear = await lottie('assets/gear.json', { tint: { 0: ctx.P.acc } }); },   // tint: layer index → color; recolor: { '#old': '#new' }
+  draw(t, lt, ctx) { this.gear.draw(ctx.X, lt, { x: 540, y: 900, size: 600, loop: true, speed: 1, alpha: 1, rot: 0 }); } });
+```
+Working example: `motion/examples/lottie-ai/`. Choosing a model: `references/ai-models.md`.
+
 ## 4. Example: 3D scene with bloom
 ```js
 MOTION.scene({ id: 'core',
